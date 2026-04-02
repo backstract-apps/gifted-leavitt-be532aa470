@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: gifted-leavitt-be532aa470-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-cbbb03-coll-62a2b41cc65443479d05527531d2321e/ # e.g. /infallible-naveen-... gifted-leavitt-be532aa470/
+  scaleTargetRef:
+    name: gifted-leavitt-be532aa470-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: gifted-leavitt-be532aa470-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
